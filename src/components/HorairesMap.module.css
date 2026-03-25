@@ -1,0 +1,128 @@
+.section {
+  background: var(--blanc);
+}
+
+.grille {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  margin-top: 40px;
+}
+
+/* Infos */
+.infos {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.card {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  background: var(--gris-light);
+  border-radius: var(--radius-md);
+  padding: 22px;
+  border: 1.5px solid #E8E8E3;
+  transition: box-shadow .2s;
+}
+
+.card:hover {
+  box-shadow: var(--shadow-card);
+}
+
+.cardIcon {
+  font-size: 1.6rem;
+  flex-shrink: 0;
+}
+
+.cardTitle {
+  font-weight: 800;
+  font-size: 1rem;
+  margin-bottom: 10px;
+}
+
+.cardText {
+  font-size: 0.95rem;
+  color: var(--texte-soft);
+  margin-bottom: 14px;
+}
+
+/* Horaires */
+.horaires {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.horaireLigne {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+  color: var(--texte-soft);
+  gap: 16px;
+}
+
+.heure {
+  font-weight: 800;
+  color: var(--texte);
+}
+
+.statut {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #16a34a;
+}
+
+.dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: #16a34a;
+  animation: pulse-dot 2s ease-in-out infinite;
+  flex-shrink: 0;
+}
+
+/* Bouton itinéraire */
+.itineraireBtn {
+  font-size: 0.9rem;
+  padding: 10px 20px;
+}
+
+/* Contact liens */
+.contactLien {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--rouge);
+  text-decoration: none;
+  margin-bottom: 6px;
+  transition: opacity .15s;
+}
+
+.contactLien:hover {
+  opacity: .75;
+}
+
+/* Carte */
+.mapWrapper {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  min-height: 380px;
+  border: 2px solid #E8E8E3;
+  box-shadow: var(--shadow-card);
+}
+
+@media (max-width: 768px) {
+  .grille {
+    grid-template-columns: 1fr;
+  }
+  .mapWrapper {
+    min-height: 280px;
+  }
+}

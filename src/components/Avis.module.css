@@ -1,0 +1,137 @@
+.section {
+  background: var(--gris-light);
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 40px;
+  flex-wrap: wrap;
+}
+
+.scoreMoyen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  background: var(--blanc);
+  border-radius: var(--radius-md);
+  padding: 20px 28px;
+  border: 2px solid #E8E8E3;
+  flex-shrink: 0;
+}
+
+.scoreNote {
+  font-family: var(--font-titre);
+  font-size: 3rem;
+  color: var(--rouge);
+  line-height: 1;
+}
+
+.scoreCount {
+  font-size: 0.75rem;
+  color: var(--texte-soft);
+  font-weight: 700;
+}
+
+.etoiles {
+  display: flex;
+  gap: 2px;
+}
+
+.etoilePleine {
+  color: var(--or);
+  font-size: 1rem;
+}
+
+.etoileVide {
+  color: #D8D8D0;
+  font-size: 1rem;
+}
+
+/* Grille */
+.grille {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+  margin-bottom: 36px;
+}
+
+/* Carte */
+.carte {
+  background: var(--blanc);
+  border-radius: var(--radius-md);
+  padding: 24px;
+  border: 1.5px solid #E8E8E3;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: transform .2s, box-shadow .2s;
+}
+
+.carte:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-card);
+}
+
+.carteHeader {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.avatar {
+  width: 42px; height: 42px;
+  border-radius: 50%;
+  background: var(--rouge);
+  color: var(--blanc);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+.nom {
+  font-weight: 800;
+  font-size: 0.95rem;
+}
+
+.date {
+  font-size: 0.78rem;
+  color: var(--texte-soft);
+}
+
+.googleLogo {
+  margin-left: auto;
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  background: #4285F4;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  font-size: 0.85rem;
+  flex-shrink: 0;
+}
+
+.texte {
+  font-size: 0.9rem;
+  color: var(--texte-soft);
+  line-height: 1.6;
+  font-style: italic;
+}
+
+.cta {
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  .grille { grid-template-columns: 1fr; }
+  .header { flex-direction: column; }
+  .scoreMoyen { width: 100%; }
+}

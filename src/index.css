@@ -1,0 +1,191 @@
+/* ─── RESET & BASE ─────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  /* Palette Janot Pizza */
+  --rouge:     #D62828;
+  --rouge-dark:#A61C1C;
+  --or:        #F7B731;
+  --or-light:  #FDE68A;
+  --noir:      #111111;
+  --gris-dark: #1C1C1C;
+  --gris-mid:  #2A2A2A;
+  --gris-light:#F5F5F0;
+  --blanc:     #FFFFFF;
+  --texte:     #1C1C1C;
+  --texte-soft:#555555;
+
+  /* Typo */
+  --font-titre: 'Bebas Neue', sans-serif;
+  --font-corps:  'Nunito', sans-serif;
+
+  /* Rayons */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+
+  /* Ombres */
+  --shadow-card: 0 4px 24px rgba(0,0,0,.12);
+  --shadow-btn:  0 4px 14px rgba(214,40,40,.35);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-corps);
+  background: var(--blanc);
+  color: var(--texte);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ─── UTILITAIRES ───────────────────────────────────────────── */
+.section-pad {
+  padding: 80px 0;
+}
+
+.container {
+  width: 90%;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.section-tag {
+  display: inline-block;
+  font-family: var(--font-corps);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  background: var(--or);
+  color: var(--noir);
+  padding: 4px 14px;
+  border-radius: 50px;
+  margin-bottom: 14px;
+}
+
+.section-titre {
+  font-family: var(--font-titre);
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  line-height: 1.05;
+  color: var(--noir);
+  margin-bottom: 12px;
+}
+
+.section-sous-titre {
+  font-size: 1rem;
+  color: var(--texte-soft);
+  max-width: 520px;
+}
+
+/* ─── BOUTONS ───────────────────────────────────────────────── */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--rouge);
+  color: var(--blanc);
+  font-family: var(--font-corps);
+  font-weight: 800;
+  font-size: 1rem;
+  padding: 14px 28px;
+  border-radius: 50px;
+  border: none;
+  cursor: pointer;
+  transition: background .2s, transform .15s, box-shadow .2s;
+  box-shadow: var(--shadow-btn);
+  text-decoration: none;
+}
+.btn-primary:hover {
+  background: var(--rouge-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(214,40,40,.45);
+}
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  color: var(--rouge);
+  font-family: var(--font-corps);
+  font-weight: 800;
+  font-size: 1rem;
+  padding: 13px 28px;
+  border-radius: 50px;
+  border: 2px solid var(--rouge);
+  cursor: pointer;
+  transition: background .2s, color .2s, transform .15s;
+  text-decoration: none;
+}
+.btn-secondary:hover {
+  background: var(--rouge);
+  color: var(--blanc);
+  transform: translateY(-2px);
+}
+
+.btn-or {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--or);
+  color: var(--noir);
+  font-family: var(--font-corps);
+  font-weight: 800;
+  font-size: 1rem;
+  padding: 14px 28px;
+  border-radius: 50px;
+  border: none;
+  cursor: pointer;
+  transition: background .2s, transform .15s;
+}
+.btn-or:hover {
+  background: #e6a820;
+  transform: translateY(-2px);
+}
+
+/* ─── SCROLLBAR ─────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--gris-light); }
+::-webkit-scrollbar-thumb { background: var(--rouge); border-radius: 3px; }
+
+/* ─── ANIMATIONS ────────────────────────────────────────────── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: .3; }
+}
+
+.fade-up   { animation: fadeUp .6s ease both; }
+.fade-in   { animation: fadeIn .6s ease both; }
+
+/* ─── RESPONSIVE HELPERS ────────────────────────────────────── */
+@media (max-width: 768px) {
+  .section-pad { padding: 56px 0; }
+}

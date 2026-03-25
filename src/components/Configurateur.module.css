@@ -1,0 +1,353 @@
+.section {
+  background: var(--gris-light);
+}
+
+/* ── Liste pizzas ─────────────────────────────────────── */
+.listePizzas {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+/* ── Carte pizza ──────────────────────────────────────── */
+.carte {
+  background: var(--blanc);
+  border: 2px solid #E8E8E3;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition: border-color .2s, box-shadow .2s;
+}
+
+.carte:hover {
+  box-shadow: var(--shadow-card);
+}
+
+.carteValide {
+  border-color: #C8E6C9;
+}
+
+.carteHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 20px;
+  cursor: pointer;
+  user-select: none;
+  background: var(--blanc);
+  transition: background .15s;
+}
+
+.carteHeader:hover {
+  background: #FAFAF8;
+}
+
+.carteTitre {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 800;
+  font-size: 1.05rem;
+}
+
+.numeroPizza {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px; height: 32px;
+  background: var(--rouge);
+  color: var(--blanc);
+  border-radius: 50%;
+  font-family: var(--font-titre);
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+.checkValide {
+  background: #4CAF50;
+  color: #fff;
+  border-radius: 50%;
+  width: 22px; height: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 900;
+}
+
+.carteActions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.prix {
+  font-family: var(--font-titre);
+  font-size: 1.4rem;
+  color: var(--rouge);
+}
+
+.btnSupprimer {
+  background: none;
+  border: 1.5px solid #ddd;
+  color: var(--texte-soft);
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 0.75rem;
+  display: flex; align-items: center; justify-content: center;
+  transition: background .15s, color .15s;
+}
+
+.btnSupprimer:hover {
+  background: #fee2e2;
+  color: var(--rouge);
+  border-color: var(--rouge);
+}
+
+.chevron {
+  font-size: 0.7rem;
+  color: var(--texte-soft);
+}
+
+/* Corps */
+.carteCorps {
+  padding: 0 20px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  border-top: 1px solid #F0F0EB;
+}
+
+.groupe {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.groupeLabel {
+  font-weight: 800;
+  font-size: 0.85rem;
+  color: var(--texte);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-top: 16px;
+}
+
+.obligatoire {
+  font-size: 0.7rem;
+  font-weight: 700;
+  background: var(--rouge);
+  color: #fff;
+  padding: 2px 8px;
+  border-radius: 50px;
+}
+
+.max, .illimite {
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 50px;
+}
+
+.max {
+  background: #FFF3CD;
+  color: #856404;
+}
+
+.illimite {
+  background: #D1FAE5;
+  color: #065F46;
+}
+
+/* Puces de choix */
+.puces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.puce {
+  font-family: var(--font-corps);
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 7px 16px;
+  border-radius: 50px;
+  border: 1.5px solid #E0E0DB;
+  background: var(--blanc);
+  color: var(--texte);
+  cursor: pointer;
+  transition: all .15s;
+  white-space: nowrap;
+}
+
+.puce:hover {
+  border-color: var(--rouge);
+  color: var(--rouge);
+  background: #FFF5F5;
+}
+
+.puceActive {
+  background: var(--rouge) !important;
+  border-color: var(--rouge) !important;
+  color: var(--blanc) !important;
+}
+
+.puceDisabled {
+  opacity: .4;
+  cursor: not-allowed;
+}
+
+/* ── Bouton ajouter ───────────────────────────────────── */
+.btnAjouter {
+  margin-bottom: 40px;
+}
+
+/* ── Boissons ──────────────────────────────────────────── */
+.boissonsSection {
+  background: var(--blanc);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  margin-bottom: 32px;
+  border: 2px solid #E8E8E3;
+}
+
+.boissonsTitle {
+  font-weight: 800;
+  font-size: 1.05rem;
+  margin-bottom: 18px;
+}
+
+.boissonsGrille {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 12px;
+}
+
+.boissonCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  border: 1.5px solid #E8E8E3;
+  border-radius: var(--radius-md);
+  padding: 16px;
+  transition: border-color .15s;
+}
+
+.boissonCard:has(.compteurVal:not(:empty)):hover {
+  border-color: var(--or);
+}
+
+.boissonLabel {
+  font-weight: 700;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.boissonPrix {
+  font-family: var(--font-titre);
+  font-size: 1.2rem;
+  color: var(--rouge);
+}
+
+.compteur {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.compteurBtn {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  border: 1.5px solid var(--rouge);
+  background: none;
+  color: var(--rouge);
+  font-size: 1.1rem;
+  font-weight: 900;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: background .15s, color .15s;
+}
+
+.compteurBtn:hover {
+  background: var(--rouge);
+  color: var(--blanc);
+}
+
+.compteurVal {
+  font-weight: 800;
+  font-size: 1.1rem;
+  min-width: 20px;
+  text-align: center;
+}
+
+/* ── Récap ────────────────────────────────────────────── */
+.recap {
+  background: var(--noir);
+  border-radius: var(--radius-lg);
+  padding: 32px;
+  color: var(--blanc);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  text-align: center;
+}
+
+.recapTotal {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.totalVal {
+  font-family: var(--font-titre);
+  font-size: 2.8rem;
+  color: var(--or);
+  line-height: 1;
+}
+
+.recapInfo {
+  font-size: 0.85rem;
+  color: rgba(255,255,255,.55);
+}
+
+.avertissement {
+  background: rgba(247,183,49,.15);
+  border: 1px solid rgba(247,183,49,.3);
+  color: var(--or);
+  font-size: 0.88rem;
+  font-weight: 700;
+  border-radius: var(--radius-sm);
+  padding: 10px 20px;
+}
+
+.btnSMS {
+  font-size: 1.1rem;
+  padding: 16px 36px;
+  width: 100%;
+  max-width: 400px;
+  justify-content: center;
+}
+
+.btnSMS:disabled {
+  opacity: .4;
+  cursor: not-allowed;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+.smsHint {
+  font-size: 0.8rem;
+  color: rgba(255,255,255,.45);
+}
+
+@media (max-width: 600px) {
+  .carteCorps { padding: 0 14px 16px; }
+  .boissonsSection { padding: 18px; }
+  .recap { padding: 24px 18px; }
+}

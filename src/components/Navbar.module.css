@@ -1,0 +1,135 @@
+.nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  background: transparent;
+  transition: background .3s, box-shadow .3s, padding .3s;
+  padding: 18px 0;
+}
+
+.nav.scrolled {
+  background: var(--noir);
+  box-shadow: 0 2px 20px rgba(0,0,0,.4);
+  padding: 12px 0;
+}
+
+.inner {
+  width: 90%;
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+/* Logo */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.logoIcone {
+  font-size: 1.6rem;
+  line-height: 1;
+}
+
+.logoTexte {
+  font-family: var(--font-titre);
+  font-size: 1.5rem;
+  color: var(--blanc);
+  letter-spacing: .04em;
+  line-height: 1;
+}
+
+.logoTexte strong {
+  color: var(--or);
+}
+
+/* Liens */
+.liens {
+  display: flex;
+  list-style: none;
+  gap: 4px;
+  margin-left: auto;
+}
+
+.lien {
+  font-family: var(--font-corps);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: rgba(255,255,255,.85);
+  padding: 6px 14px;
+  border-radius: 50px;
+  transition: color .2s, background .2s;
+  text-decoration: none;
+}
+
+.lien:hover {
+  color: var(--or);
+  background: rgba(247,183,49,.1);
+}
+
+/* CTA */
+.cta {
+  flex-shrink: 0;
+  font-size: 0.9rem;
+  padding: 10px 20px;
+}
+
+/* Burger */
+.burger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 6px;
+  margin-left: auto;
+}
+
+.burger span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: var(--blanc);
+  border-radius: 2px;
+  transition: transform .3s, opacity .3s;
+}
+
+.burgerOpen span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.burgerOpen span:nth-child(2) { opacity: 0; }
+.burgerOpen span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* Menu mobile */
+.mobileMenu {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px 5%;
+  background: var(--noir);
+  border-top: 1px solid rgba(255,255,255,.08);
+}
+
+.mobileLien {
+  font-weight: 700;
+  color: var(--blanc);
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  transition: background .2s, color .2s;
+  text-decoration: none;
+}
+
+.mobileLien:hover {
+  background: rgba(247,183,49,.12);
+  color: var(--or);
+}
+
+/* Responsive */
+@media (max-width: 800px) {
+  .liens, .cta { display: none; }
+  .burger { display: flex; }
+}

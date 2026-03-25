@@ -1,0 +1,161 @@
+.footer {
+  background: var(--noir);
+  color: var(--blanc);
+  position: relative;
+}
+
+.wave {
+  height: 60px;
+  overflow: hidden;
+}
+
+.wave svg {
+  width: 100%;
+  height: 100%;
+}
+
+.inner {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 48px;
+  padding: 48px 0 40px;
+}
+
+/* Brand */
+.brand {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-titre);
+  font-size: 1.8rem;
+  letter-spacing: .04em;
+  line-height: 1;
+}
+
+.logo strong {
+  color: var(--or);
+}
+
+.slogan {
+  font-size: 0.88rem;
+  color: rgba(255,255,255,.5);
+  line-height: 1.6;
+  font-style: italic;
+}
+
+.socials {
+  display: flex;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.socials a {
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255,255,255,.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  text-decoration: none;
+  transition: border-color .15s, background .15s;
+}
+
+.socials a:hover {
+  border-color: var(--or);
+  background: rgba(247,183,49,.1);
+}
+
+/* Colonnes */
+.col {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.colTitle {
+  font-family: var(--font-titre);
+  font-size: 1.1rem;
+  color: var(--or);
+  letter-spacing: .06em;
+  margin-bottom: 4px;
+}
+
+.colListe {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.colListe li,
+.colListe a {
+  font-size: 0.88rem;
+  color: rgba(255,255,255,.6);
+  text-decoration: none;
+  transition: color .15s;
+  line-height: 1.5;
+}
+
+.colListe a:hover {
+  color: var(--or);
+}
+
+/* Bas */
+.bas {
+  border-top: 1px solid rgba(255,255,255,.08);
+  padding: 18px 0;
+}
+
+.basInner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 0.8rem;
+  color: rgba(255,255,255,.35);
+}
+
+.liens {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.liens a {
+  color: rgba(255,255,255,.35);
+  text-decoration: none;
+  transition: color .15s;
+}
+
+.liens a:hover {
+  color: var(--or);
+}
+
+@media (max-width: 900px) {
+  .inner {
+    grid-template-columns: 1fr 1fr;
+  }
+  .brand {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 600px) {
+  .inner {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding: 36px 0 28px;
+  }
+  .basInner {
+    flex-direction: column;
+    text-align: center;
+  }
+}
