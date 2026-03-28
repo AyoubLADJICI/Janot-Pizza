@@ -1,0 +1,49 @@
+.table {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #252525;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-top: 12px;
+  font-size: 0.82rem;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1fr;
+  gap: 0;
+  border-bottom: 1px solid #1E1E1E;
+}
+
+.row:last-child {
+  border-bottom: none;
+}
+
+.row span {
+  padding: 10px 14px;
+  color: rgba(255,255,255,.65);
+  border-right: 1px solid #1E1E1E;
+  line-height: 1.4;
+}
+
+.row span:last-child {
+  border-right: none;
+}
+
+.row span a {
+  color: var(--rouge);
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.row span a:hover {
+  text-decoration: underline;
+}
+
+.head span {
+  background: #1A1A1A;
+  color: var(--blanc);
+  font-weight: 800;
+  font-size: 0.78rem;
+  letter-spacing: .04em;
+}

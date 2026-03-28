@@ -6,18 +6,18 @@
 }
 
 :root {
-  /* Palette Janot Pizza */
-  --rouge:     #D62828;
-  --rouge-dark:#A61C1C;
+  /* Palette Janot Pizza — Dark Mode */
+  --rouge:     #E63535;
+  --rouge-dark:#C01F1F;
   --or:        #F7B731;
   --or-light:  #FDE68A;
-  --noir:      #111111;
-  --gris-dark: #1C1C1C;
-  --gris-mid:  #2A2A2A;
-  --gris-light:#F5F5F0;
-  --blanc:     #FFFFFF;
-  --texte:     #1C1C1C;
-  --texte-soft:#555555;
+  --noir:      #0A0A0A;
+  --gris-dark: #111111;
+  --gris-mid:  #1A1A1A;
+  --gris-light:#1E1E1E;
+  --blanc:     #F0F0F0;
+  --texte:     #EDEDED;
+  --texte-soft:#999999;
 
   /* Typo */
   --font-titre: 'Bebas Neue', sans-serif;
@@ -39,7 +39,7 @@ html {
 
 body {
   font-family: var(--font-corps);
-  background: var(--blanc);
+  background: var(--noir);
   color: var(--texte);
   line-height: 1.6;
   overflow-x: hidden;
@@ -84,7 +84,7 @@ a {
   font-family: var(--font-titre);
   font-size: clamp(2rem, 5vw, 3.2rem);
   line-height: 1.05;
-  color: var(--noir);
+  color: var(--texte);
   margin-bottom: 12px;
 }
 

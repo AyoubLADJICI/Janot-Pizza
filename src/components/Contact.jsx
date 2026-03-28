@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { FaFacebook, FaInstagram, FaSnapchatGhost } from 'react-icons/fa';
 import styles from './Contact.module.css';
 
 const SUJETS = [
@@ -23,17 +24,47 @@ export default function Contact() {
 
   const maj = (e) => setChamps((prev) => ({ ...prev, [e.target.name]: e.target.value }));
 
-  const handleSubmit = (e) => {
+  const [envoi, setEnvoi] = useState('idle'); // idle | loading | success | error
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!champs.nom || !champs.email || !champs.message) {
-      setErreur('Merci de remplir les champs obligatoires (nom, e-mail, message).');
+    if (!champs.nom || !champs.prenom || !champs.telephone || !champs.email || !champs.sujet || !champs.message) {
+      setErreur('Merci de remplir tous les champs obligatoires.');
       return;
     }
     setErreur('');
-    // Ici on simule l'envoi — à connecter à un backend / Formspree / EmailJS
-    console.log('Formulaire envoyé :', champs);
-    setEnvoye(true);
-    setChamps(champVide());
+    setEnvoi('loading');
+
+    try {
+      const res = await fetch('https://formspree.io/f/xlgojegj', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({
+          nom:        champs.nom,
+          prenom:     champs.prenom,
+          telephone:  champs.telephone,
+          email:      champs.email,
+          sujet:      champs.sujet,
+          date:       champs.date,
+          lieu:       champs.lieu,
+          nbPersonnes: champs.nbPersonnes,
+          budget:     champs.budget,
+          message:    champs.message,
+        }),
+      });
+
+      if (res.ok) {
+        setEnvoi('idle');
+        setEnvoye(true);
+        setChamps(champVide());
+      } else {
+        setEnvoi('error');
+        setErreur("Une erreur s'est produite. Veuillez réessayer ou nous appeler directement.");
+      }
+    } catch {
+      setEnvoi('error');
+      setErreur("Impossible d'envoyer le message. Vérifiez votre connexion.");
+    }
   };
 
   return (
@@ -63,17 +94,30 @@ export default function Contact() {
                   <span>brahim.ladjici@gmail.com</span>
                 </div>
               </a>
-              <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" className={styles.cardContact}>
-                <span className={styles.cardIco}>📘</span>
+              <a href="https://www.facebook.com/janotpizza" target="_blank" rel="noopener noreferrer" className={styles.cardContact}>
+                <span className={styles.cardIco}>
+                  <FaFacebook size={22} color="#1877F2" />
+                </span>
                 <div>
                   <strong>Facebook</strong>
                   <span>Janot Pizza</span>
                 </div>
               </a>
-              <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" className={styles.cardContact}>
-                <span className={styles.cardIco}>📸</span>
+              <a href="https://www.instagram.com/janotpizza" target="_blank" rel="noopener noreferrer" className={styles.cardContact}>
+                <span className={styles.cardIco}>
+                  <FaInstagram size={22} color="#E1306C" />
+                </span>
                 <div>
                   <strong>Instagram</strong>
+                  <span>@janotpizza</span>
+                </div>
+              </a>
+              <a href="https://www.snapchat.com/add/janotpizza" target="_blank" rel="noopener noreferrer" className={styles.cardContact}>
+                <span className={styles.cardIco}>
+                  <FaSnapchatGhost size={22} color="#FFFC00" />
+                </span>
+                <div>
+                  <strong>Snapchat</strong>
                   <span>@janotpizza</span>
                 </div>
               </a>
@@ -107,16 +151,18 @@ export default function Contact() {
                       value={champs.nom}
                       onChange={maj}
                       placeholder="Dupont"
+                      required
                     />
                   </div>
                   <div className={styles.champ}>
-                    <label className={styles.label}>Prénom</label>
+                    <label className={styles.label}>Prénom <span className={styles.req}>*</span></label>
                     <input
                       name="prenom"
                       className={styles.input}
                       value={champs.prenom}
                       onChange={maj}
-                      placeholder="Marie"
+                      placeholder="Karim"
+                      required
                     />
                   </div>
                 </div>
@@ -124,7 +170,7 @@ export default function Contact() {
                 {/* Ligne 2 */}
                 <div className={styles.ligne2}>
                   <div className={styles.champ}>
-                    <label className={styles.label}>Téléphone</label>
+                    <label className={styles.label}>Téléphone <span className={styles.req}>*</span></label>
                     <input
                       name="telephone"
                       type="tel"
@@ -132,6 +178,7 @@ export default function Contact() {
                       value={champs.telephone}
                       onChange={maj}
                       placeholder="06 xx xx xx xx"
+                      required
                     />
                   </div>
                   <div className={styles.champ}>
@@ -143,14 +190,15 @@ export default function Contact() {
                       value={champs.email}
                       onChange={maj}
                       placeholder="exemple@mail.com"
+                      required
                     />
                   </div>
                 </div>
 
                 {/* Sujet */}
                 <div className={styles.champ}>
-                  <label className={styles.label}>Sujet</label>
-                  <select name="sujet" className={styles.input} value={champs.sujet} onChange={maj}>
+                  <label className={styles.label}>Sujet <span className={styles.req}>*</span></label>
+                  <select name="sujet" className={styles.input} value={champs.sujet} onChange={maj} required>
                     <option value="">Choisir un sujet</option>
                     {SUJETS.map((s) => (
                       <option key={s} value={s}>{s}</option>
@@ -220,13 +268,19 @@ export default function Contact() {
                     onChange={maj}
                     placeholder="Votre message..."
                     rows={5}
+                    required
                   />
                 </div>
 
                 {erreur && <p className={styles.erreur}>{erreur}</p>}
 
-                <button className="btn-primary" type="submit" style={{ width: '100%', justifyContent: 'center', padding: '14px' }}>
-                  📨 Envoyer le message
+                <button
+                  className="btn-primary"
+                  type="submit"
+                  disabled={envoi === 'loading'}
+                  style={{ width: '100%', justifyContent: 'center', padding: '14px', opacity: envoi === 'loading' ? .6 : 1 }}
+                >
+                  {envoi === 'loading' ? '⏳ Envoi en cours…' : '📨 Envoyer le message'}
                 </button>
               </form>
             )}

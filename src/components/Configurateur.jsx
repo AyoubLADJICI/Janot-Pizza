@@ -1,140 +1,173 @@
 import { useState } from 'react';
-import { BASES, VIANDES, LEGUMES, SUPPLEMENTS } from '../data/menuData.js';
-import { PRIX_PIZZA } from '../data/menuData.js';
+import { BASES, VIANDES, LEGUMES, SUPPLEMENTS, BOISSONS, PRIX_PIZZA } from '../data/menuData.js';
 import styles from './Configurateur.module.css';
 
-function ChoixPuce({ items, selected, onToggle, max }) {
+// ── Carte ingrédient cliquable ────────────────────────────────
+function CarteIngredient({ item, actif, desactive, onClick, showPrix }) {
   return (
-    <div className={styles.puces}>
-      {items.map((item) => {
-        const actif = selected.includes(item.label);
-        const desactive = !actif && max && selected.length >= max;
-        return (
-          <button
-            key={item.id}
-            className={`${styles.puce} ${actif ? styles.puceActive : ''} ${desactive ? styles.puceDisabled : ''}`}
-            onClick={() => !desactive && onToggle(item.label)}
-            type="button"
-          >
-            {item.label}
-          </button>
-        );
-      })}
+    <button
+      type="button"
+      className={`${styles.ingredient} ${actif ? styles.ingredientActif : ''} ${desactive ? styles.ingredientDisable : ''}`}
+      onClick={() => !desactive && onClick()}
+    >
+      <span className={styles.ingredientEmoji}>{item.emoji}</span>
+      <span className={styles.ingredientLabel}>{item.label}</span>
+      {showPrix && (
+        <span className={`${styles.ingredientPrix} ${actif ? styles.ingredientPrixActif : ''}`}>
+          +{item.prix}€
+        </span>
+      )}
+      {actif && <span className={styles.ingredientCheck}>✓</span>}
+    </button>
+  );
+}
+
+// ── Étape numérotée ───────────────────────────────────────────
+function Etape({ numero, titre, badge, children }) {
+  return (
+    <div className={styles.etape}>
+      <div className={styles.etapeHeader}>
+        <div className={styles.etapeNum}>{numero}</div>
+        <span className={styles.etapeTitre}>{titre}</span>
+        {badge && <span className={styles.etapeBadge}>{badge}</span>}
+      </div>
+      <div className={styles.etapeCorps}>{children}</div>
     </div>
   );
 }
 
+// ── Carte pizza individuelle ──────────────────────────────────
 function CartePizza({ pizza, index, onModifier, onToggle, onSupprimer, peutSupprimer }) {
   const [ouvert, setOuvert] = useState(true);
-
   const estValide = pizza.base !== '';
 
+  const prixSup = pizza.supplements.reduce((s, sup) => s + (sup.prix || 0), 0);
+  const prixTotal = PRIX_PIZZA + prixSup;
+
   return (
-    <div className={`${styles.carte} ${estValide ? styles.carteValide : ''}`}>
-      {/* En-tête */}
-      <div className={styles.carteHeader} onClick={() => setOuvert((v) => !v)}>
-        <div className={styles.carteTitre}>
-          <span className={styles.numeroPizza}>{index + 1}</span>
-          <span>
-            Pizza {index + 1}
+    <div className={`${styles.pizzaCard} ${estValide ? styles.pizzaCardValide : ''}`}>
+      {/* Header */}
+      <div className={styles.pizzaCardHeader} onClick={() => setOuvert(v => !v)}>
+        <div className={styles.pizzaCardLeft}>
+          <div className={styles.pizzaCardNum}>{index + 1}</div>
+          <div>
+            <div className={styles.pizzaCardNom}>
+              Pizza {index + 1}
+              {estValide && <span className={styles.valideMark}>✓</span>}
+            </div>
             {pizza.base && (
-              <small style={{ marginLeft: 8, opacity: .65, fontWeight: 600 }}>
-                — {pizza.base}
-              </small>
+              <div className={styles.pizzaCardResume}>
+                {pizza.base}
+                {pizza.viandes.length > 0 && ` · ${pizza.viandes.join(', ')}`}
+              </div>
             )}
-          </span>
-          {estValide && <span className={styles.checkValide}>✓</span>}
+          </div>
         </div>
-        <div className={styles.carteActions}>
-          <span className={styles.prix}>{PRIX_PIZZA}€</span>
+        <div className={styles.pizzaCardRight}>
+          <span className={styles.pizzaCardPrix}>{prixTotal}€</span>
           {peutSupprimer && (
             <button
-              className={styles.btnSupprimer}
-              onClick={(e) => { e.stopPropagation(); onSupprimer(); }}
-              title="Supprimer cette pizza"
               type="button"
-            >
-              ✕
-            </button>
+              className={styles.btnDel}
+              onClick={e => { e.stopPropagation(); onSupprimer(); }}
+              title="Supprimer"
+            >✕</button>
           )}
-          <span className={styles.chevron}>{ouvert ? '▲' : '▼'}</span>
+          <span className={styles.pizzaCardChevron}>{ouvert ? '▲' : '▼'}</span>
         </div>
       </div>
 
       {/* Corps */}
       {ouvert && (
-        <div className={styles.carteCorps}>
+        <div className={styles.pizzaCardCorps}>
+
           {/* BASE */}
-          <div className={styles.groupe}>
-            <div className={styles.groupeLabel}>
-              Base <span className={styles.obligatoire}>obligatoire</span>
-            </div>
-            <div className={styles.puces}>
-              {BASES.map((b) => (
-                <button
+          <Etape numero="1" titre="Choisis ta base" badge="obligatoire">
+            <div className={styles.grilleIngredients}>
+              {BASES.map(b => (
+                <CarteIngredient
                   key={b.id}
-                  type="button"
-                  className={`${styles.puce} ${pizza.base === b.label ? styles.puceActive : ''}`}
+                  item={b}
+                  actif={pizza.base === b.label}
+                  desactive={false}
                   onClick={() => onModifier('base', b.label)}
-                >
-                  {b.label}
-                </button>
+                  showPrix={false}
+                />
               ))}
             </div>
-          </div>
+          </Etape>
 
           {/* VIANDES */}
-          <div className={styles.groupe}>
-            <div className={styles.groupeLabel}>
-              Viandes / Protéines
-              <span className={styles.max}>max 2</span>
+          <Etape numero="2" titre="Viandes / Protéines" badge="max 2">
+            <div className={styles.grilleIngredients}>
+              {VIANDES.map(v => {
+                const actif = pizza.viandes.includes(v.label);
+                const desactive = !actif && pizza.viandes.length >= 2;
+                return (
+                  <CarteIngredient
+                    key={v.id}
+                    item={v}
+                    actif={actif}
+                    desactive={desactive}
+                    onClick={() => onToggle('viandes', v.label, 2)}
+                    showPrix={false}
+                  />
+                );
+              })}
             </div>
-            <ChoixPuce
-              items={VIANDES}
-              selected={pizza.viandes}
-              onToggle={(label) => onToggle('viandes', label, 2)}
-              max={2}
-            />
-          </div>
+          </Etape>
 
           {/* LÉGUMES */}
-          <div className={styles.groupe}>
-            <div className={styles.groupeLabel}>
-              Légumes
-              <span className={styles.max}>max 2</span>
+          <Etape numero="3" titre="Légumes" badge="max 2">
+            <div className={styles.grilleIngredients}>
+              {LEGUMES.map(l => {
+                const actif = pizza.legumes.includes(l.label);
+                const desactive = !actif && pizza.legumes.length >= 2;
+                return (
+                  <CarteIngredient
+                    key={l.id}
+                    item={l}
+                    actif={actif}
+                    desactive={desactive}
+                    onClick={() => onToggle('legumes', l.label, 2)}
+                    showPrix={false}
+                  />
+                );
+              })}
             </div>
-            <ChoixPuce
-              items={LEGUMES}
-              selected={pizza.legumes}
-              onToggle={(label) => onToggle('legumes', label, 2)}
-              max={2}
-            />
-          </div>
+          </Etape>
 
           {/* SUPPLÉMENTS */}
-          <div className={styles.groupe}>
-            <div className={styles.groupeLabel}>
-              Suppléments
-              <span className={styles.illimite}>illimités</span>
+          <Etape numero="4" titre="Suppléments" badge="illimités · +1€ chacun">
+            <div className={styles.grilleIngredients}>
+              {SUPPLEMENTS.map(s => {
+                const actif = pizza.supplements.some(x => x.label === s.label);
+                return (
+                  <CarteIngredient
+                    key={s.id}
+                    item={s}
+                    actif={actif}
+                    desactive={false}
+                    onClick={() => onToggle('supplements', s, null)}
+                    showPrix={true}
+                  />
+                );
+              })}
             </div>
-            <ChoixPuce
-              items={SUPPLEMENTS}
-              selected={pizza.supplements}
-              onToggle={(label) => onToggle('supplements', label, null)}
-              max={null}
-            />
-          </div>
+          </Etape>
+
         </div>
       )}
     </div>
   );
 }
 
+// ── Composant principal ───────────────────────────────────────
 export default function Configurateur({ usePanierData }) {
   const {
     pizzas, ajouterPizza, supprimerPizza, modifierPizza, toggleChoix,
     boissons, changerQuantiteBoisson,
-    total, panierValide,
+    total, panierValide, panierVide,
   } = usePanierData;
 
   const handleOuvrirSMS = async () => {
@@ -145,85 +178,127 @@ export default function Configurateur({ usePanierData }) {
   return (
     <section id="configurateur" className={`section-pad ${styles.section}`}>
       <div className="container">
-        {/* En-tête */}
-        <div style={{ marginBottom: 40 }}>
+
+        {/* En-tête section */}
+        <div className={styles.sectionHeader}>
           <span className="section-tag">🍕 Configurateur</span>
           <h2 className="section-titre">Compose ta pizza</h2>
           <p className="section-sous-titre">
-            Choisis ta base, tes garnitures et tes suppléments. On te prépare ça à la seconde où tu arrives.
+            Personnalise chaque pizza, ajoute des suppléments, prends une boisson pour te rafraîchir et envoie ta commande en un SMS.
           </p>
         </div>
 
-        {/* Pizzas */}
-        <div className={styles.listePizzas}>
-          {pizzas.map((pizza, idx) => (
-            <CartePizza
-              key={pizza.id}
-              pizza={pizza}
-              index={idx}
-              onModifier={(champ, val) => modifierPizza(pizza.id, champ, val)}
-              onToggle={(champ, label, max) => toggleChoix(pizza.id, champ, label, max)}
-              onSupprimer={() => supprimerPizza(pizza.id)}
-              peutSupprimer={pizzas.length > 1}
-            />
-          ))}
-        </div>
+        {/* Layout 2 colonnes : pizzas | récap sticky */}
+        <div className={styles.layout}>
 
-        <button className={`btn-secondary ${styles.btnAjouter}`} onClick={ajouterPizza} type="button">
-          + Ajouter une pizza
-        </button>
-
-        {/* Boissons */}
-        <div className={styles.boissonsSection}>
-          <h3 className={styles.boissonsTitle}>🥤 Ajouter des boissons</h3>
-          <div className={styles.boissonsGrille}>
-            {boissons.map((b) => (
-              <div key={b.id} className={styles.boissonCard}>
-                <span className={styles.boissonLabel}>{b.label}</span>
-                <span className={styles.boissonPrix}>{b.prix}€</span>
-                <div className={styles.compteur}>
-                  <button
-                    type="button"
-                    className={styles.compteurBtn}
-                    onClick={() => changerQuantiteBoisson(b.id, -1)}
-                  >−</button>
-                  <span className={styles.compteurVal}>{b.qte}</span>
-                  <button
-                    type="button"
-                    className={styles.compteurBtn}
-                    onClick={() => changerQuantiteBoisson(b.id, +1)}
-                  >+</button>
-                </div>
-              </div>
+          {/* Colonne gauche : pizzas */}
+          <div className={styles.colPizzas}>
+            {pizzas.map((pizza, idx) => (
+              <CartePizza
+                key={pizza.id}
+                pizza={pizza}
+                index={idx}
+                onModifier={(champ, val) => modifierPizza(pizza.id, champ, val)}
+                onToggle={(champ, item, max) => toggleChoix(pizza.id, champ, item, max)}
+                onSupprimer={() => supprimerPizza(pizza.id)}
+                peutSupprimer={pizzas.length > 1}
+              />
             ))}
-          </div>
-        </div>
 
-        {/* Récap + CTA */}
-        <div className={styles.recap}>
-          <div className={styles.recapTotal}>
-            <span>Total estimé</span>
-            <span className={styles.totalVal}>{total}€</span>
+            <button type="button" className={styles.btnAjouter} onClick={ajouterPizza}>
+              <span className={styles.btnAjouterPlus}>+</span>
+              Ajouter une pizza
+            </button>
+
+            {/* Boissons */}
+            <div className={styles.boissonsCard}>
+              <div className={styles.boissonsHeader}>
+                <span className={styles.boissonsIcon}>🥤</span>
+                <h3 className={styles.boissonsTitle}>Boissons</h3>
+              </div>
+              <div className={styles.boissonsGrille}>
+                {boissons.map(b => (
+                  <div key={b.id} className={styles.boissonItem}>
+                    <span className={styles.boissonEmoji}>{b.emoji}</span>
+                    <div className={styles.boissonInfo}>
+                      <span className={styles.boissonLabel}>{b.label}</span>
+                      <span className={styles.boissonPrix}>{b.prix}€</span>
+                    </div>
+                    <div className={styles.compteur}>
+                      <button type="button" className={styles.cptBtn} onClick={() => changerQuantiteBoisson(b.id, -1)}>−</button>
+                      <span className={styles.cptVal}>{b.qte}</span>
+                      <button type="button" className={styles.cptBtn} onClick={() => changerQuantiteBoisson(b.id, +1)}>+</button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
-          <div className={styles.recapInfo}>
-            💳 Paiement en espèces sur place &nbsp;·&nbsp; 📍 12 Rue Edgar Degas, Aulnay-sous-Bois
+
+          {/* Colonne droite : récap sticky */}
+          <div className={styles.colRecap}>
+            <div className={styles.recap}>
+              <h3 className={styles.recapTitre}>Ma commande</h3>
+
+              {panierVide ? (
+                <div className={styles.recapVide}>
+                  <span className={styles.recapVideIco}>🍕</span>
+                  <p>Ton panier est vide</p>
+                  <span>Ajoute une pizza pour commencer !</span>
+                </div>
+              ) : (
+                <div className={styles.recapLignes}>
+                  {pizzas.map((pizza, i) => {
+                    const prixSup = pizza.supplements.reduce((s, x) => s + x.prix, 0);
+                    return (
+                      <div key={pizza.id} className={styles.recapLigne}>
+                        <div className={styles.recapLigneLeft}>
+                          <span className={styles.recapLigneNum}>🍕 Pizza {i + 1}</span>
+                          {!pizza.base && <span className={styles.recapAlert}>Base manquante</span>}
+                        </div>
+                        <span className={styles.recapLignePrix}>{PRIX_PIZZA + prixSup}€</span>
+                      </div>
+                    );
+                  })}
+                  {boissons.filter(b => b.qte > 0).map(b => (
+                    <div key={b.id} className={styles.recapLigne}>
+                      <span className={styles.recapLigneLeft}>{b.emoji} {b.label} ×{b.qte}</span>
+                      <span className={styles.recapLignePrix}>{b.qte * b.prix}€</span>
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              <div className={styles.recapDivider} />
+
+              <div className={styles.recapTotal}>
+                <span>Total</span>
+                <span className={styles.recapTotalVal}>{total}€</span>
+              </div>
+
+              <div className={styles.recapInfos}>
+                <span>💳 Espèces sur place</span>
+                <span>📍 Aulnay-sous-Bois</span>
+              </div>
+
+              {!panierValide && (
+                <div className={styles.recapWarn}>
+                  ⚠️ Choisissez une base pour chaque pizza
+                </div>
+              )}
+
+              <button
+                type="button"
+                className={styles.btnSMS}
+                onClick={handleOuvrirSMS}
+                disabled={!panierValide}
+              >
+                📱 Envoyer par SMS
+              </button>
+              <p className={styles.smsHint}>L'appli SMS s'ouvre avec le message prérempli</p>
+            </div>
           </div>
-          {!panierValide && (
-            <p className={styles.avertissement}>
-              ⚠️ Choisissez une base pour chaque pizza avant d'envoyer.
-            </p>
-          )}
-          <button
-            className={`btn-primary ${styles.btnSMS}`}
-            onClick={handleOuvrirSMS}
-            disabled={!panierValide}
-            type="button"
-          >
-            📱 Envoyer ma commande par SMS
-          </button>
-          <p className={styles.smsHint}>
-            Votre appli SMS s'ouvrira avec le message prérempli. Il ne reste plus qu'à envoyer !
-          </p>
+
         </div>
       </div>
     </section>

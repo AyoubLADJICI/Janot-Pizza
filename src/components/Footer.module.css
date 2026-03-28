@@ -64,12 +64,44 @@
   justify-content: center;
   font-size: 1rem;
   text-decoration: none;
-  transition: border-color .15s, background .15s;
+  transition: border-color .2s, background .2s, transform .15s;
+  color: rgba(255,255,255,.5);
+}
+
+.socials a svg {
+  transition: filter .2s;
+  filter: grayscale(1) brightness(1.5);
 }
 
 .socials a:hover {
-  border-color: var(--or);
-  background: rgba(247,183,49,.1);
+  transform: translateY(-2px);
+}
+
+/* Facebook */
+.socials a[aria-label="Facebook"]:hover {
+  border-color: #1877F2;
+  background: rgba(24,119,242,.15);
+}
+.socials a[aria-label="Facebook"]:hover svg {
+  filter: none;
+}
+
+/* Instagram */
+.socials a[aria-label="Instagram"]:hover {
+  border-color: #E1306C;
+  background: rgba(225,48,108,.15);
+}
+.socials a[aria-label="Instagram"]:hover svg {
+  filter: none;
+}
+
+/* Snapchat */
+.socials a[aria-label="Snapchat"]:hover {
+  border-color: #FFFC00;
+  background: rgba(255,252,0,.12);
+}
+.socials a[aria-label="Snapchat"]:hover svg {
+  filter: none;
 }
 
 /* Colonnes */

@@ -1,12 +1,12 @@
 .section {
-  background: var(--gris-light);
+  background: var(--gris-mid);
 }
 
 .layout {
   display: grid;
   grid-template-columns: 360px 1fr;
   gap: 56px;
-  align-items: flex-start;
+  align-items: flex-end;
 }
 
 /* Intro */
@@ -26,8 +26,8 @@
   display: flex;
   align-items: center;
   gap: 14px;
-  background: var(--blanc);
-  border: 1.5px solid #E8E8E3;
+  background: var(--gris-dark);
+  border: 1.5px solid #2A2A2A;
   border-radius: var(--radius-md);
   padding: 14px 18px;
   text-decoration: none;
@@ -43,6 +43,11 @@
 .cardIco {
   font-size: 1.4rem;
   flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .cardContact div {
@@ -63,11 +68,11 @@
 
 /* Formulaire */
 .formWrapper {
-  background: var(--blanc);
+  background: var(--gris-dark);
   border-radius: var(--radius-lg);
   padding: 36px;
-  border: 2px solid #E8E8E3;
-  box-shadow: var(--shadow-card);
+  border: 2px solid #2A2A2A;
+  box-shadow: 0 4px 24px rgba(0,0,0,.3);
 }
 
 .form {
@@ -103,11 +108,11 @@
   font-family: var(--font-corps);
   font-size: 0.9rem;
   padding: 11px 14px;
-  border: 1.5px solid #E0E0DB;
+  border: 1.5px solid #333;
   border-radius: var(--radius-sm);
   outline: none;
   transition: border-color .15s, box-shadow .15s;
-  background: var(--blanc);
+  background: #1A1A1A;
   color: var(--texte);
   width: 100%;
 }
@@ -123,13 +128,13 @@
 }
 
 .erreur {
-  background: #FEE2E2;
-  color: var(--rouge-dark);
+  background: rgba(230,53,53,.15);
+  color: #FF6B6B;
   font-size: 0.85rem;
   font-weight: 700;
   padding: 10px 14px;
   border-radius: var(--radius-sm);
-  border: 1px solid rgba(214,40,40,.2);
+  border: 1px solid rgba(230,53,53,.3);
 }
 
 /* Succès */
@@ -151,7 +156,6 @@
   font-size: 2rem;
   color: var(--texte);
 }
-
 .succes p {
   color: var(--texte-soft);
   font-size: 0.95rem;

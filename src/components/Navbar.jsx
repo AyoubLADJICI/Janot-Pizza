@@ -9,7 +9,7 @@ const LIENS = [
   { href: '#contact',       label: 'Contact' },
 ];
 
-export default function Navbar() {
+export default function Navbar({ onOuvrirPanier, nbArticles, total }) {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -37,10 +37,19 @@ export default function Navbar() {
           ))}
         </ul>
 
-        {/* CTA */}
-        <a href="#configurateur" className={`btn-primary ${styles.cta}`}>
-          📱 Commander
-        </a>
+        {/* Bouton panier dans la navbar */}
+        <button
+          className={styles.panierBtn}
+          onClick={onOuvrirPanier}
+          type="button"
+          aria-label="Voir mon panier"
+        >
+          <span className={styles.panierIco}>🛒</span>
+          {nbArticles > 0 && (
+            <span className={styles.panierBadge}>{nbArticles}</span>
+          )}
+          <span className={styles.panierTotal}>{total}€</span>
+        </button>
 
         {/* Burger mobile */}
         <button
@@ -65,14 +74,13 @@ export default function Navbar() {
               {l.label}
             </a>
           ))}
-          <a
-            href="#configurateur"
-            className="btn-primary"
-            onClick={() => setMenuOpen(false)}
-            style={{ marginTop: '8px', justifyContent: 'center' }}
+          <button
+            className={`btn-primary ${styles.mobilePanierBtn}`}
+            onClick={() => { setMenuOpen(false); onOuvrirPanier(); }}
+            type="button"
           >
-            📱 Commander maintenant
-          </a>
+            🛒 Mon panier · {total}€
+          </button>
         </div>
       )}
     </nav>

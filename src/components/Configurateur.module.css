@@ -1,353 +1,595 @@
+/* ── Section ─────────────────────────────────────────────────── */
 .section {
-  background: var(--gris-light);
+  background: #0F0F0F;
 }
 
-/* ── Liste pizzas ─────────────────────────────────────── */
-.listePizzas {
+.sectionHeader {
+  margin-bottom: 48px;
+}
+
+/* ── Layout 2 colonnes ───────────────────────────────────────── */
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 28px;
+  align-items: flex-start;
+}
+
+/* ── Colonne pizzas ──────────────────────────────────────────── */
+.colPizzas {
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  margin-bottom: 16px;
+  gap: 20px;
 }
 
-/* ── Carte pizza ──────────────────────────────────────── */
-.carte {
-  background: var(--blanc);
-  border: 2px solid #E8E8E3;
-  border-radius: var(--radius-lg);
+/* ── Carte pizza ─────────────────────────────────────────────── */
+.pizzaCard {
+  background: #161616;
+  border: 1.5px solid #252525;
+  border-radius: 16px;
   overflow: hidden;
-  transition: border-color .2s, box-shadow .2s;
+  transition: border-color .2s;
 }
 
-.carte:hover {
-  box-shadow: var(--shadow-card);
+.pizzaCard:hover {
+  border-color: #333;
 }
 
-.carteValide {
-  border-color: #C8E6C9;
+.pizzaCardValide {
+  border-color: #1a3a1a !important;
 }
 
-.carteHeader {
+.pizzaCardHeader {
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: 18px 20px;
   cursor: pointer;
   user-select: none;
-  background: var(--blanc);
   transition: background .15s;
 }
 
-.carteHeader:hover {
-  background: #FAFAF8;
+.pizzaCardHeader:hover {
+  background: rgba(255,255,255,.02);
 }
 
-.carteTitre {
+.pizzaCardLeft {
   display: flex;
   align-items: center;
-  gap: 12px;
-  font-weight: 800;
-  font-size: 1.05rem;
+  gap: 14px;
 }
 
-.numeroPizza {
+.pizzaCardNum {
+  width: 34px; height: 34px;
+  border-radius: 10px;
+  background: var(--rouge);
+  color: #fff;
+  font-family: var(--font-titre);
+  font-size: 1.2rem;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 32px; height: 32px;
-  background: var(--rouge);
-  color: var(--blanc);
-  border-radius: 50%;
-  font-family: var(--font-titre);
-  font-size: 1.1rem;
   flex-shrink: 0;
 }
 
-.checkValide {
-  background: #4CAF50;
+.pizzaCardNom {
+  font-weight: 800;
+  font-size: 1rem;
+  color: var(--texte);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.valideMark {
+  background: #16a34a;
   color: #fff;
   border-radius: 50%;
-  width: 22px; height: 22px;
+  width: 18px; height: 18px;
+  font-size: 0.65rem;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 0.75rem;
-  font-weight: 900;
 }
 
-.carteActions {
+.pizzaCardResume {
+  font-size: 0.78rem;
+  color: var(--texte-soft);
+  margin-top: 2px;
+  line-height: 1.4;
+}
+
+.pizzaCardRight {
   display: flex;
   align-items: center;
   gap: 12px;
 }
 
-.prix {
+.pizzaCardPrix {
   font-family: var(--font-titre);
-  font-size: 1.4rem;
-  color: var(--rouge);
+  font-size: 1.5rem;
+  color: var(--or);
+  line-height: 1;
 }
 
-.btnSupprimer {
+.btnDel {
   background: none;
-  border: 1.5px solid #ddd;
+  border: 1px solid #333;
   color: var(--texte-soft);
-  width: 28px; height: 28px;
+  width: 26px; height: 26px;
   border-radius: 50%;
   cursor: pointer;
-  font-size: 0.75rem;
-  display: flex; align-items: center; justify-content: center;
-  transition: background .15s, color .15s;
-}
-
-.btnSupprimer:hover {
-  background: #fee2e2;
-  color: var(--rouge);
-  border-color: var(--rouge);
-}
-
-.chevron {
   font-size: 0.7rem;
+  display: flex; align-items: center; justify-content: center;
+  transition: all .15s;
+}
+.btnDel:hover { background: rgba(220,38,38,.15); color: var(--rouge); border-color: var(--rouge); }
+
+.pizzaCardChevron {
+  font-size: 0.65rem;
   color: var(--texte-soft);
 }
 
-/* Corps */
-.carteCorps {
-  padding: 0 20px 20px;
+/* Corps de la carte pizza */
+.pizzaCardCorps {
+  border-top: 1px solid #222;
+  padding: 8px 0 20px;
   display: flex;
   flex-direction: column;
-  gap: 20px;
-  border-top: 1px solid #F0F0EB;
+  gap: 0;
 }
 
-.groupe {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
+/* ── Étapes ──────────────────────────────────────────────────── */
+.etape {
+  padding: 18px 20px 0;
 }
 
-.groupeLabel {
-  font-weight: 800;
-  font-size: 0.85rem;
-  color: var(--texte);
+.etapeHeader {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding-top: 16px;
+  gap: 10px;
+  margin-bottom: 14px;
 }
 
-.obligatoire {
-  font-size: 0.7rem;
-  font-weight: 700;
-  background: var(--rouge);
-  color: #fff;
-  padding: 2px 8px;
-  border-radius: 50px;
+.etapeNum {
+  width: 22px; height: 22px;
+  border-radius: 6px;
+  background: #252525;
+  color: var(--texte-soft);
+  font-size: 0.72rem;
+  font-weight: 900;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
 }
 
-.max, .illimite {
-  font-size: 0.7rem;
-  font-weight: 700;
-  padding: 2px 8px;
-  border-radius: 50px;
-}
-
-.max {
-  background: #FFF3CD;
-  color: #856404;
-}
-
-.illimite {
-  background: #D1FAE5;
-  color: #065F46;
-}
-
-/* Puces de choix */
-.puces {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.puce {
-  font-family: var(--font-corps);
-  font-size: 0.85rem;
-  font-weight: 700;
-  padding: 7px 16px;
-  border-radius: 50px;
-  border: 1.5px solid #E0E0DB;
-  background: var(--blanc);
+.etapeTitre {
+  font-weight: 800;
+  font-size: 0.88rem;
   color: var(--texte);
+}
+
+.etapeBadge {
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 50px;
+  background: #252525;
+  color: var(--texte-soft);
+  border: 1px solid #333;
+}
+
+.etapeCorps {
+  /* contenu direct */
+}
+
+/* ── Grille ingrédients ──────────────────────────────────────── */
+.grilleIngredients {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 8px;
+}
+
+/* ── Carte ingrédient ────────────────────────────────────────── */
+.ingredient {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 8px 10px;
+  background: #1C1C1C;
+  border: 1.5px solid #2A2A2A;
+  border-radius: 12px;
   cursor: pointer;
   transition: all .15s;
-  white-space: nowrap;
+  text-align: center;
+  font-family: var(--font-corps);
 }
 
-.puce:hover {
-  border-color: var(--rouge);
-  color: var(--rouge);
-  background: #FFF5F5;
+.ingredient:hover:not(.ingredientDisable) {
+  background: #222;
+  border-color: #444;
+  transform: translateY(-1px);
 }
 
-.puceActive {
-  background: var(--rouge) !important;
+.ingredientActif {
+  background: rgba(214,40,40,.1) !important;
   border-color: var(--rouge) !important;
-  color: var(--blanc) !important;
+  transform: translateY(-1px);
 }
 
-.puceDisabled {
-  opacity: .4;
+.ingredientDisable {
+  opacity: .3;
   cursor: not-allowed;
 }
 
-/* ── Bouton ajouter ───────────────────────────────────── */
-.btnAjouter {
-  margin-bottom: 40px;
+.ingredientEmoji {
+  font-size: 1.8rem;
+  line-height: 1;
 }
 
-/* ── Boissons ──────────────────────────────────────────── */
-.boissonsSection {
-  background: var(--blanc);
-  border-radius: var(--radius-lg);
-  padding: 28px;
-  margin-bottom: 32px;
-  border: 2px solid #E8E8E3;
+.ingredientLabel {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--texte);
+  line-height: 1.2;
 }
+
+.ingredientPrix {
+  font-size: 0.68rem;
+  font-weight: 800;
+  color: var(--texte-soft);
+  background: #252525;
+  padding: 1px 6px;
+  border-radius: 50px;
+}
+
+.ingredientPrixActif {
+  background: var(--rouge);
+  color: #fff;
+}
+
+.ingredientCheck {
+  position: absolute;
+  top: 6px; right: 6px;
+  background: var(--rouge);
+  color: #fff;
+  width: 16px; height: 16px;
+  border-radius: 50%;
+  font-size: 0.6rem;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 900;
+}
+
+/* ── Bouton ajouter pizza ────────────────────────────────────── */
+.btnAjouter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 16px;
+  background: transparent;
+  border: 1.5px dashed #333;
+  border-radius: 16px;
+  color: var(--texte-soft);
+  font-family: var(--font-corps);
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all .2s;
+}
+
+.btnAjouter:hover {
+  border-color: var(--rouge);
+  color: var(--rouge);
+  background: rgba(214,40,40,.04);
+}
+
+.btnAjouterPlus {
+  width: 26px; height: 26px;
+  border-radius: 50%;
+  background: #252525;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem;
+  line-height: 1;
+  transition: background .15s;
+}
+
+.btnAjouter:hover .btnAjouterPlus {
+  background: var(--rouge);
+  color: #fff;
+}
+
+/* ── Boissons ────────────────────────────────────────────────── */
+.boissonsCard {
+  background: #161616;
+  border: 1.5px solid #252525;
+  border-radius: 16px;
+  padding: 20px;
+}
+
+.boissonsHeader {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.boissonsIcon { font-size: 1.3rem; }
 
 .boissonsTitle {
   font-weight: 800;
-  font-size: 1.05rem;
-  margin-bottom: 18px;
+  font-size: 0.95rem;
+  color: var(--texte);
 }
 
 .boissonsGrille {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-  gap: 12px;
-}
-
-.boissonCard {
   display: flex;
   flex-direction: column;
-  align-items: center;
   gap: 10px;
-  border: 1.5px solid #E8E8E3;
-  border-radius: var(--radius-md);
-  padding: 16px;
-  transition: border-color .15s;
 }
 
-.boissonCard:has(.compteurVal:not(:empty)):hover {
-  border-color: var(--or);
+.boissonItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  background: #1C1C1C;
+  border-radius: 10px;
+  border: 1px solid #2A2A2A;
+}
+
+.boissonEmoji { font-size: 1.3rem; flex-shrink: 0; }
+
+.boissonInfo {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
 }
 
 .boissonLabel {
+  font-size: 0.88rem;
   font-weight: 700;
-  font-size: 0.9rem;
-  text-align: center;
+  color: var(--texte);
 }
 
 .boissonPrix {
-  font-family: var(--font-titre);
-  font-size: 1.2rem;
-  color: var(--rouge);
+  font-size: 0.75rem;
+  color: var(--texte-soft);
 }
 
 .compteur {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 12px;
 }
 
-.compteurBtn {
-  width: 32px; height: 32px;
+.cptBtn {
+  width: 30px; height: 30px;
   border-radius: 50%;
-  border: 1.5px solid var(--rouge);
-  background: none;
-  color: var(--rouge);
-  font-size: 1.1rem;
-  font-weight: 900;
+  border: 1.5px solid #333;
+  background: #222;
+  color: var(--texte);
+  font-size: 1rem;
+  font-weight: 700;
   cursor: pointer;
   display: flex; align-items: center; justify-content: center;
-  transition: background .15s, color .15s;
+  transition: all .15s;
+  font-family: var(--font-corps);
 }
 
-.compteurBtn:hover {
+.cptBtn:hover {
   background: var(--rouge);
-  color: var(--blanc);
+  border-color: var(--rouge);
+  color: #fff;
 }
 
-.compteurVal {
-  font-weight: 800;
-  font-size: 1.1rem;
-  min-width: 20px;
+.cptVal {
+  font-weight: 900;
+  font-size: 1rem;
+  min-width: 16px;
   text-align: center;
+  color: var(--texte);
 }
 
-/* ── Récap ────────────────────────────────────────────── */
+/* ── Récap sticky ────────────────────────────────────────────── */
+.colRecap {
+  position: sticky;
+  top: 90px;
+}
+
 .recap {
-  background: var(--noir);
-  border-radius: var(--radius-lg);
-  padding: 32px;
-  color: var(--blanc);
+  background: #161616;
+  border: 1.5px solid #252525;
+  border-radius: 16px;
+  padding: 24px;
   display: flex;
   flex-direction: column;
-  align-items: center;
   gap: 16px;
-  text-align: center;
+}
+
+.recapTitre {
+  font-family: var(--font-titre);
+  font-size: 1.4rem;
+  letter-spacing: .04em;
+  color: var(--texte);
+}
+
+.recapLignes {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.recapLigne {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.88rem;
+}
+
+.recapLigneLeft {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+}
+
+.recapLigneNum {
+  font-weight: 700;
+  color: var(--texte);
+}
+
+.recapAlert {
+  font-size: 0.72rem;
+  color: #f59e0b;
+}
+
+.recapLignePrix {
+  font-weight: 800;
+  color: var(--or);
+  flex-shrink: 0;
+}
+
+.recapDivider {
+  height: 1px;
+  background: #252525;
 }
 
 .recapTotal {
   display: flex;
   align-items: center;
-  gap: 16px;
-  font-size: 1.1rem;
-  font-weight: 700;
+  justify-content: space-between;
+  font-weight: 800;
+  font-size: 0.95rem;
+  color: var(--texte);
 }
 
-.totalVal {
+.recapTotalVal {
   font-family: var(--font-titre);
-  font-size: 2.8rem;
-  color: var(--or);
+  font-size: 2.2rem;
+  color: var(--rouge);
   line-height: 1;
 }
 
-.recapInfo {
-  font-size: 0.85rem;
-  color: rgba(255,255,255,.55);
+.recapInfos {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.78rem;
+  color: var(--texte-soft);
 }
 
-.avertissement {
-  background: rgba(247,183,49,.15);
-  border: 1px solid rgba(247,183,49,.3);
-  color: var(--or);
-  font-size: 0.88rem;
+.recapWarn {
+  background: rgba(245,158,11,.1);
+  border: 1px solid rgba(245,158,11,.25);
+  color: #f59e0b;
+  font-size: 0.8rem;
   font-weight: 700;
-  border-radius: var(--radius-sm);
-  padding: 10px 20px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  text-align: center;
 }
 
 .btnSMS {
-  font-size: 1.1rem;
-  padding: 16px 36px;
   width: 100%;
-  max-width: 400px;
-  justify-content: center;
+  padding: 15px;
+  background: var(--rouge);
+  color: #fff;
+  border: none;
+  border-radius: 50px;
+  font-family: var(--font-corps);
+  font-weight: 800;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background .2s, transform .15s, box-shadow .2s;
+  box-shadow: 0 4px 14px rgba(214,40,40,.35);
+}
+
+.btnSMS:hover:not(:disabled) {
+  background: var(--rouge-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(214,40,40,.45);
 }
 
 .btnSMS:disabled {
-  opacity: .4;
+  opacity: .35;
   cursor: not-allowed;
-  transform: none !important;
-  box-shadow: none !important;
+  transform: none;
+  box-shadow: none;
 }
 
 .smsHint {
-  font-size: 0.8rem;
-  color: rgba(255,255,255,.45);
+  font-size: 0.74rem;
+  color: var(--texte-soft);
+  text-align: center;
+  line-height: 1.4;
+}
+
+/* ── Responsive ──────────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+  .colRecap {
+    position: static;
+    order: -1;
+  }
+  .recap {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+  }
+  .recapTitre { display: none; }
+  .recapLignes { display: none; }
+  .recapDivider { display: none; }
+  .recapInfos { display: none; }
+  .recapTotal { flex: 1; }
+  .btnSMS { flex: 1; min-width: 200px; }
+  .smsHint { display: none; }
 }
 
 @media (max-width: 600px) {
-  .carteCorps { padding: 0 14px 16px; }
-  .boissonsSection { padding: 18px; }
-  .recap { padding: 24px 18px; }
+  .grilleIngredients {
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+  }
+  .ingredientEmoji { font-size: 1.5rem; }
+}
+
+.sectionHeader .section-titre {
+  color: var(--blanc);
+}
+
+.sectionHeader .section-sous-titre {
+  color: rgba(255,255,255,.5);
+}
+
+/* ── État panier vide ────────────────────────────────────────── */
+.recapVide {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 20px 0;
+  text-align: center;
+}
+
+.recapVideIco {
+  font-size: 2.2rem;
+  opacity: .4;
+}
+
+.recapVide p {
+  font-weight: 800;
+  font-size: 0.9rem;
+  color: var(--texte);
+}
+
+.recapVide span {
+  font-size: 0.75rem;
+  color: var(--texte-soft);
 }

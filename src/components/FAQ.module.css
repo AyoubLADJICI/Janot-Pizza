@@ -1,5 +1,5 @@
 .section {
-  background: var(--blanc);
+  background: var(--gris-dark);
 }
 
 .layout {
@@ -18,7 +18,7 @@
 .contact {
   margin-top: 32px;
   padding-top: 32px;
-  border-top: 1.5px solid #E8E8E3;
+  border-top: 1.5px solid #2A2A2A;
 }
 
 .contact p {
@@ -36,16 +36,16 @@
 
 /* Item */
 .item {
-  border-bottom: 1.5px solid #E8E8E3;
+  border-bottom: 1.5px solid #2A2A2A;
   transition: background .15s;
 }
 
 .item:first-child {
-  border-top: 1.5px solid #E8E8E3;
+  border-top: 1.5px solid #2A2A2A;
 }
 
 .itemOuvert {
-  background: #FAFAF8;
+  background: #1A1A1A;
 }
 
 .question {
@@ -62,7 +62,7 @@
 }
 
 .question:hover {
-  background: #F5F5F0;
+  background: #1E1E1E;
 }
 
 .numero {

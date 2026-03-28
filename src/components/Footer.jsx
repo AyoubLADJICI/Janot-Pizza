@@ -1,4 +1,5 @@
 import styles from './Footer.module.css';
+import { FaFacebook, FaInstagram, FaSnapchatGhost } from 'react-icons/fa';
 
 export default function Footer() {
   const annee = new Date().getFullYear();
@@ -8,7 +9,7 @@ export default function Footer() {
       {/* Vague haut */}
       <div className={styles.wave} aria-hidden="true">
         <svg viewBox="0 0 1440 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M0,30 C480,60 960,0 1440,30 L1440,0 L0,0 Z" fill="var(--gris-light)" />
+          <path d="M0,30 C480,60 960,0 1440,30 L1440,0 L0,0 Z" fill="var(--gris-mid)" />
         </svg>
       </div>
 
@@ -23,14 +24,14 @@ export default function Footer() {
             « C'est pas toi qui attends la pizza...<br />C'est la pizza qui t'attend »
           </p>
           <div className={styles.socials}>
-            <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
-              📘
+            <a href="https://www.facebook.com/janotpizza" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+              <FaFacebook size={18} color="#1877F2" />
             </a>
-            <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-              📸
+            <a href="https://www.instagram.com/janotpizza" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+              <FaInstagram size={18} color="#E1306C" />
             </a>
-            <a href="https://www.snapchat.com" target="_blank" rel="noopener noreferrer" aria-label="Snapchat">
-              👻
+            <a href="https://www.snapchat.com/add/janotpizza" target="_blank" rel="noopener noreferrer" aria-label="Snapchat">
+              <FaSnapchatGhost size={18} color="#FFFC00" />
             </a>
           </div>
         </div>
